@@ -286,175 +286,99 @@ tfoot {
   }
 }
 
+/* ===== ส่วนหัวแบบแถบเดียวกะทัดรัด ขอบล่างลอนโค้ง (โทนสีเดิม) ===== */
+.hero-header { position: relative; isolation: isolate; padding-bottom: 12px; }
+/* ลายไอคอนเอกสาร/ซอง/เหรียญ จางๆ ทางขวา */
+.hero-header::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='150' viewBox='0 0 210 150' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate%2810 10%29'%3E%3Ccircle cx='22' cy='22' r='20'/%3E%3Ccircle cx='22' cy='22' r='14' stroke-dasharray='3 3'/%3E%3Ctext x='22' y='30' text-anchor='middle' font-size='22' font-weight='700' font-family='Arial%2Csans-serif' fill='white' stroke='none'%3E%E0%B8%BF%3C/text%3E%3C/g%3E%3Cg transform='translate%2888 14%29'%3E%3Crect width='68' height='38' rx='6'/%3E%3Ccircle cx='34' cy='19' r='9'/%3E%3Ccircle cx='11' cy='19' r='2.5'/%3E%3Ccircle cx='57' cy='19' r='2.5'/%3E%3C/g%3E%3Cg transform='translate%2814 74%29'%3E%3Cpath d='M2 2v50h56'/%3E%3Cpath d='M12 52V36M24 52V26M36 52V30M48 52V14'/%3E%3Cpath d='M8 28l14-12 12 6 20-18M44 4h10v10'/%3E%3C/g%3E%3Cg transform='translate%28100 78%29'%3E%3Crect width='38' height='52' rx='6'/%3E%3Crect x='6' y='6' width='26' height='11' rx='2'/%3E%3Cpath d='M9 26h2M19 26h2M29 26h2M9 36h2M19 36h2M29 36h2M9 46h2M19 46h2M29 46h2'/%3E%3C/g%3E%3Cg transform='translate%28160 84%29'%3E%3Cellipse cx='20' cy='12' rx='18' ry='7'/%3E%3Cpath d='M2 12v10c0 4 8 7 18 7s18-3 18-7V12M2 22v10c0 4 8 7 18 7s18-3 18-7V22'/%3E%3C/g%3E%3Cg transform='translate%28162 10%29'%3E%3Cpath d='M4 0h22l10 10v34a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z'/%3E%3Cpath d='M26 0v10h10'/%3E%3Ctext x='18' y='36' text-anchor='middle' font-size='16' font-weight='700' font-family='Arial%2Csans-serif' fill='white' stroke='none'%3E%E0%B8%BF%3C/text%3E%3C/g%3E%3C/svg%3E");
+  background-size: 210px 150px; background-position: right center;
+  opacity: .17;
+  -webkit-mask-image: linear-gradient(90deg, transparent 25%, #000 75%);
+          mask-image: linear-gradient(90deg, transparent 25%, #000 75%);
+}
+/* ขอบล่างเป็นลอนโค้งครึ่งวงกลม */
+.hero-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 12px; z-index: 2; pointer-events: none;
+  background: radial-gradient(circle at 50% 100%, #f6faf8 0, #f6faf8 8.5px, transparent 9px) 0 0 / 20px 12px repeat-x;
+}
+/* กล่องไอคอน/โลโก้ซ้าย: กระจกฝ้ามุมโค้ง */
+.hero-logo {
+  width: 60px; height: 60px; border-radius: 18px; padding: 7px;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: 0 10px 24px -8px rgba(0,0,0,0.35), 0 0 0 4px rgba(255,255,255,0.12), inset 0 1px 0 #fff;
+}
+/* ป้ายเล็กข้างบรรทัดรอง */
+.hero-tag {
+  background: rgba(7,42,36,0.55); border: 1px solid rgba(253,230,138,0.35);
+  color: #fde68a; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 8px;
+}
+.hero-title { text-shadow: 0 2px 12px rgba(0,0,0,0.25); letter-spacing: -0.01em; }
+/* ปุ่ม/ป้ายทรงแคปซูลด้านขวา */
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 14px;
+  font-size: 13px; color: #ecfdf5; white-space: nowrap;
+  background: linear-gradient(180deg, rgba(255,255,255,0.20), rgba(255,255,255,0.09));
+  border: 1px solid rgba(255,255,255,0.26);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 8px 18px -10px rgba(0,0,0,0.4);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: transform .2s ease, border-color .2s ease;
+}
+.hero-pill:hover { transform: translateY(-2px); border-color: rgba(252,211,77,0.6); }
+.hero-pill strong { color: #fcd34d; font-weight: 600; }
+@media (max-width: 640px) {
+  .hero-logo { width: 52px; height: 52px; border-radius: 15px; padding: 6px; }
+  .hero-pill { padding: 6px 11px; font-size: 12px; border-radius: 12px; }
+  .hero-header::before { background-size: 150px 107px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-pill { transition: none; } }
 </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-rid-emerald selection:text-white">
 
 <!-- ================= HEADER / HERO BANNER ================= -->
-<header class="hero-green-gradient relative overflow-hidden text-white border-b-4 border-rid-gold/60 shadow-soft-lg">
-  <!-- แสงฟุ้งตกแต่งพื้นหลัง Header -->
+<header class="hero-green-gradient hero-header relative overflow-hidden text-white shadow-soft-lg">
   <div class="pointer-events-none absolute -top-24 -left-20 w-96 h-96 rounded-full bg-emerald-400/15 blur-3xl"></div>
-  <div class="pointer-events-none absolute -bottom-28 right-10 w-[28rem] h-[28rem] rounded-full bg-amber-400/20 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-28 right-10 w-[28rem] h-[28rem] rounded-full bg-amber-400/15 blur-3xl"></div>
 
-  <!-- ภาพประกอบเวกเตอร์ธีมการเงิน ธนบัตร (แบงก์) และเหรียญกษาปณ์สีทอง/สีเงิน (กลมกลืนละมุนตา) -->
-  <svg class="pointer-events-none absolute right-0 bottom-0 h-full w-full max-w-4xl opacity-30 mix-blend-screen" viewBox="0 0 900 320" fill="none" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="goldCoinGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#fde68a" stop-opacity="0.75"/>
-        <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.45"/>
-        <stop offset="100%" stop-color="#b45309" stop-opacity="0.25"/>
-      </linearGradient>
-      <linearGradient id="silverCoinGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
-        <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.2"/>
-      </linearGradient>
-      <linearGradient id="banknoteGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.42"/>
-        <stop offset="100%" stop-color="#065f46" stop-opacity="0.12"/>
-      </linearGradient>
-      <linearGradient id="chartAreaGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#fcd34d" stop-opacity="0.28"/>
-        <stop offset="100%" stop-color="#06231e" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-
-    <!-- กราฟเส้นแนวโน้มการเบิกจ่ายด้านหลัง -->
-    <path d="M260 320 L260 250 L370 215 L480 230 L595 165 L710 180 L835 105 L900 120 L900 320 Z" fill="url(#chartAreaGrad)"/>
-    <path d="M260 250 L370 215 L480 230 L595 165 L710 180 L835 105 L900 120" stroke="#fde68a" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 5"/>
-
-    <!-- ธนบัตร (แบงก์) ใบที่ 1 เอียงซ้อนด้านหลัง -->
-    <g transform="translate(510, 72) rotate(-14)">
-      <rect x="0" y="0" width="235" height="114" rx="14" fill="url(#banknoteGrad)" stroke="#a7f3d0" stroke-opacity="0.55" stroke-width="1.8"/>
-      <rect x="11" y="11" width="213" height="92" rx="9" stroke="#fde68a" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="4 3"/>
-      <circle cx="117.5" cy="57" r="28" fill="#fde68a" fill-opacity="0.16" stroke="#fde68a" stroke-opacity="0.55" stroke-width="1.5"/>
-      <text x="117.5" y="65" text-anchor="middle" font-size="24" font-weight="700" fill="#fde68a" fill-opacity="0.75">฿</text>
-      <circle cx="32" cy="30" r="8" stroke="#a7f3d0" stroke-opacity="0.45" stroke-width="1.2"/>
-      <circle cx="203" cy="84" r="8" stroke="#a7f3d0" stroke-opacity="0.45" stroke-width="1.2"/>
-    </g>
-
-    <!-- ธนบัตร (แบงก์) ใบที่ 2 เอียงซ้อนด้านหน้า -->
-    <g transform="translate(555, 118) rotate(-5)">
-      <rect x="0" y="0" width="245" height="118" rx="14" fill="url(#banknoteGrad)" stroke="#fde68a" stroke-opacity="0.65" stroke-width="2"/>
-      <rect x="12" y="12" width="221" height="94" rx="9" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1"/>
-      <circle cx="122.5" cy="59" r="30" fill="#f59e0b" fill-opacity="0.2" stroke="#fde68a" stroke-opacity="0.7" stroke-width="1.6"/>
-      <text x="122.5" y="68" text-anchor="middle" font-size="27" font-weight="700" fill="#fef3c7" fill-opacity="0.85">฿</text>
-      <line x1="28" y1="42" x2="72" y2="42" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round"/>
-      <line x1="28" y1="54" x2="60" y2="54" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
-      <line x1="172" y1="68" x2="216" y2="68" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round"/>
-      <line x1="184" y1="80" x2="216" y2="80" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
-    </g>
-
-    <!-- กองเหรียญกษาปณ์สีทองซ้อนกัน (Coin Stack) ด้านขวาล่าง -->
-    <g transform="translate(765, 195)">
-      <!-- เหรียญฐานล่าง -->
-      <ellipse cx="46" cy="88" rx="44" ry="14" fill="url(#goldCoinGrad)" stroke="#fde68a" stroke-opacity="0.6" stroke-width="1.4"/>
-      <path d="M2 75 L2 88 A44 14 0 0 0 90 88 L90 75" fill="url(#goldCoinGrad)" stroke="#fde68a" stroke-opacity="0.55" stroke-width="1.2"/>
-      <ellipse cx="46" cy="75" rx="44" ry="14" fill="url(#goldCoinGrad)" stroke="#fde68a" stroke-opacity="0.65" stroke-width="1.4"/>
-      <!-- เหรียญชั้นกลาง -->
-      <path d="M2 61 L2 74 A44 14 0 0 0 90 74 L90 61" fill="url(#goldCoinGrad)" stroke="#fde68a" stroke-opacity="0.55" stroke-width="1.2"/>
-      <ellipse cx="46" cy="61" rx="44" ry="14" fill="url(#goldCoinGrad)" stroke="#fde68a" stroke-opacity="0.7" stroke-width="1.4"/>
-      <!-- เหรียญชั้นบน -->
-      <path d="M2 47 L2 60 A44 14 0 0 0 90 60 L90 47" fill="url(#goldCoinGrad)" stroke="#fde68a" stroke-opacity="0.6" stroke-width="1.2"/>
-      <ellipse cx="46" cy="47" rx="44" ry="14" fill="#fde68a" fill-opacity="0.35" stroke="#fef3c7" stroke-opacity="0.85" stroke-width="1.6"/>
-      <ellipse cx="46" cy="47" rx="32" ry="9" stroke="#fef3c7" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="3 2"/>
-    </g>
-
-    <!-- เหรียญบาทสีทองลอยเด่น -->
-    <g transform="translate(465, 195)">
-      <circle cx="34" cy="34" r="32" fill="url(#goldCoinGrad)" stroke="#fde68a" stroke-opacity="0.8" stroke-width="2"/>
-      <circle cx="34" cy="34" r="24" stroke="#fef3c7" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="3 3"/>
-      <text x="34" y="43" text-anchor="middle" font-size="25" font-weight="700" fill="#fef3c7" fill-opacity="0.9">฿</text>
-    </g>
-
-    <!-- เหรียญสีเงิน-มรกตลอยประดับ -->
-    <g transform="translate(680, 232)">
-      <circle cx="24" cy="24" r="22" fill="url(#silverCoinGrad)" stroke="#a7f3d0" stroke-opacity="0.75" stroke-width="1.8"/>
-      <circle cx="24" cy="24" r="16" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1"/>
-      <text x="24" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff" fill-opacity="0.85">฿</text>
-    </g>
-
-    <!-- กราฟแท่งสรุปงบประมาณแบบมินิมอล เพิ่มมิติด้านขวาโดยไม่รบกวนข้อความ -->
-    <g transform="translate(300, 205)" opacity="0.58">
-      <rect x="0" y="0" width="178" height="92" rx="12" fill="#062f27" fill-opacity="0.16" stroke="#d1fae5" stroke-opacity="0.24" stroke-width="1"/>
-      <path d="M18 72 H160" stroke="#d1fae5" stroke-opacity="0.34" stroke-width="1"/>
-      <rect x="27" y="49" width="17" height="23" rx="3" fill="#a7f3d0" fill-opacity="0.52"/>
-      <rect x="57" y="38" width="17" height="34" rx="3" fill="#a7f3d0" fill-opacity="0.62"/>
-      <rect x="87" y="26" width="17" height="46" rx="3" fill="#fde68a" fill-opacity="0.66"/>
-      <rect x="117" y="13" width="17" height="59" rx="3" fill="#fde68a" fill-opacity="0.78"/>
-      <path d="M22 43 L59 31 L91 20 L132 5 L151 10" stroke="#fef3c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72" fill="none"/>
-      <path d="M143 4 L152 10 L143 16" stroke="#fef3c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72" fill="none"/>
-      <circle cx="59" cy="31" r="3" fill="#fef3c7"/>
-      <circle cx="91" cy="20" r="3" fill="#fef3c7"/>
-      <circle cx="132" cy="5" r="3" fill="#fef3c7"/>
-    </g>
-
-    <!-- เหรียญเล็กด้านบน -->
-    <g transform="translate(815, 58)">
-      <circle cx="22" cy="22" r="20" fill="url(#goldCoinGrad)" stroke="#fde68a" stroke-opacity="0.7" stroke-width="1.6"/>
-      <text x="22" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#fef3c7" fill-opacity="0.85">฿</text>
-    </g>
-  </svg>
-
-  <div class="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 pt-7 pb-9">
-    <!-- แถวบน: โลโก้ + ชื่อหน่วยงาน + ป้ายรหัส -->
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-      <div class="flex items-center gap-4 sm:gap-5">
-        <div class="w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-full overflow-hidden bg-white/95 p-1.5 shadow-lg ring-2 ring-amber-300/60 flex items-center justify-center shrink-0 animate-float-slow">
-          <img
-            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Emblem_of_the_Royal_Irrigation_Department.svg/960px-Emblem_of_the_Royal_Irrigation_Department.svg.png?utm_source=th.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
-            alt="โลโก้กรมชลประทาน โครงการชลประทานอุตรดิตถ์"
-            class="w-full h-full object-contain"
-            onerror="this.src='https://placehold.co/120x120/0f5c4b/ffffff?text=RID'">
-        </div>
-        <div>
-          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-[11px] font-semibold tracking-wider uppercase mb-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
-            Royal Irrigation Department
-          </div>
-          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white drop-shadow-sm">
-            โครงการชลประทานอุตรดิตถ์
-          </h1>
-          <p class="text-emerald-100/90 text-xs sm:text-sm font-light mt-0.5">
-            กรมชลประทาน · กระทรวงเกษตรและสหกรณ์
-          </p>
-        </div>
+  <div class="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 pt-5 pb-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 lg:gap-6">
+    <!-- ซ้าย: โลโก้ + ชื่อระบบ -->
+    <div class="flex items-center gap-4 min-w-0">
+      <div class="hero-logo flex items-center justify-center shrink-0">
+        <img
+          src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Emblem_of_the_Royal_Irrigation_Department.svg/960px-Emblem_of_the_Royal_Irrigation_Department.svg.png?utm_source=th.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+          alt="โลโก้กรมชลประทาน โครงการชลประทานอุตรดิตถ์"
+          class="w-full h-full object-contain"
+          onerror="this.src='https://placehold.co/120x120/0f5c4b/ffffff?text=RID'">
       </div>
-
-      <!-- ป้ายข้อมูลรหัสหน่วยงานแบบ Soft Glass Chips -->
-      <div class="flex flex-wrap items-center gap-2.5">
-        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 backdrop-blur-md text-xs sm:text-[13px] text-emerald-50">
-          <i data-lucide="banknote" class="w-4 h-4 text-amber-300"></i>
-          <span>หน่วยเบิกจ่าย</span>
-          <strong class="text-amber-300 font-semibold tabular-nums">0700300043</strong>
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-emerald-100/90 text-[13px] sm:text-sm">
+          <span>โครงการชลประทานอุตรดิตถ์</span>
+          <span class="text-emerald-200/60">·</span>
+          <span class="hero-tag">กรมชลประทาน</span>
         </div>
-        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 backdrop-blur-md text-xs sm:text-[13px] text-emerald-50">
-          <i data-lucide="coins" class="w-4 h-4 text-emerald-300"></i>
-          <span>ศูนย์ต้นทุน</span>
-          <strong class="text-amber-300 font-semibold tabular-nums">00043</strong>
-        </div>
-        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 backdrop-blur-md text-xs sm:text-[13px] text-emerald-50">
-          <i data-lucide="map-pin" class="w-4 h-4 text-rose-300"></i>
-          <span>พื้นที่</span>
-          <strong class="text-amber-300 font-semibold">P5300 อุตรดิตถ์</strong>
-        </div>
+        <h1 class="hero-title text-xl sm:text-[1.75rem] lg:text-3xl font-bold leading-tight text-white mt-0.5">
+          ระบบรายงานผลการเบิกจ่ายงบประมาณ
+        </h1>
       </div>
     </div>
 
-    <!-- แถวล่าง: ชื่อระบบและป้ายสถานะวันที่รายงาน -->
-    <div class="mt-6 pt-5 border-t border-white/15 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-      <div>
-        <h2 class="text-lg sm:text-xl font-semibold text-white flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-lg bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-200">
-            <i data-lucide="badge-dollar-sign" class="w-4 h-4"></i>
-          </span>
-          ระบบรายงานผลการเบิกจ่ายงบประมาณ
-        </h2>
-        <p class="text-emerald-100/80 text-xs sm:text-sm font-light mt-1">
-          ติดตามสถานะงบประมาณรายหมวด สัดส่วนการเบิกจ่าย-ผูกพัน และตรวจสอบรายละเอียดทุกแผ่นงาน Excel อย่างโปร่งใส
-        </p>
+    <!-- ขวา: ป้ายข้อมูลทรงแคปซูล -->
+    <div class="flex flex-wrap items-center gap-2.5 lg:justify-end">
+      <div class="hero-pill">
+        <i data-lucide="banknote" class="w-4 h-4 text-amber-300"></i>
+        <span>หน่วยเบิกจ่าย</span><strong class="tabular-nums">0700300043</strong>
       </div>
-
-      <div id="reportDate" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/15 border border-white/25 backdrop-blur-md text-xs sm:text-[13px] font-medium text-white shadow-sm self-start md:self-auto">
+      <div class="hero-pill">
+        <i data-lucide="coins" class="w-4 h-4 text-emerald-300"></i>
+        <span>ศูนย์ต้นทุน</span><strong class="tabular-nums">00043</strong>
+      </div>
+      <div class="hero-pill">
+        <i data-lucide="map-pin" class="w-4 h-4 text-rose-300"></i>
+        <span>พื้นที่</span><strong>P5300 อุตรดิตถ์</strong>
+      </div>
+      <div id="reportDate" class="hero-pill font-medium">
         <span class="relative flex h-2.5 w-2.5">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
